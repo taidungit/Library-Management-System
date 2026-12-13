@@ -13,6 +13,9 @@ import com.dungmount.book_service.command.command.CreateBookCommand;
 import com.dungmount.book_service.command.command.DeleteBookCommand;
 import com.dungmount.book_service.command.command.UpdateBookCommand;
 import com.dungmount.book_service.command.model.BookReqDto;
+
+import jakarta.validation.Valid;
+
 import java.util.UUID;
 
 @RestController
@@ -25,7 +28,7 @@ public class BookCommandController {
         this.commandGateway = commandGateway;
     }
     @PostMapping
-    public String addBook(@RequestBody BookReqDto model){
+    public String addBook(@Valid @RequestBody BookReqDto model){
         CreateBookCommand command = new CreateBookCommand(UUID.randomUUID().toString(),model.getName(),model.getAuthor(),true);
         return commandGateway.sendAndWait(command);
     }

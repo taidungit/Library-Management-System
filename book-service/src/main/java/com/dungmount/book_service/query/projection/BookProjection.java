@@ -33,11 +33,11 @@ public class BookProjection {
     }
 
     @QueryHandler
-    public BookResDto handle(GetBookDetailQuery query){
-        BookResDto bookResponse = new BookResDto();
-        bookRepository.findById(query.getId()).ifPresent(book -> {
-             BeanUtils.copyProperties(book,bookResponse);
-        });
-        return bookResponse;
+    public BookResDto handle(GetBookDetailQuery query) throws Exception {
+
+        Book book = bookRepository.findById(query.getId()).orElseThrow(() -> new Exception("Book not found with id: " + query.getId()));
+        BookResDto model = new BookResDto();
+        BeanUtils.copyProperties(book,model);
+        return model;
     }
 }
