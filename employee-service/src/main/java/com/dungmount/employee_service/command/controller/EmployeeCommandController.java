@@ -3,13 +3,19 @@ package com.dungmount.employee_service.command.controller;
 import java.util.UUID;
 
 import org.axonframework.commandhandling.gateway.CommandGateway;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.dungmount.employee_service.command.command.CreateEmployeeCommand;
+import com.dungmount.employee_service.command.command.DeleteEmployeeCommand;
+import com.dungmount.employee_service.command.command.UpdateEmployeeCommand;
 import com.dungmount.employee_service.command.model.CreateEmployeeModel;
+import com.dungmount.employee_service.command.model.UpdateEmployeeModel;
 
 import jakarta.validation.Valid;
 
@@ -34,5 +40,17 @@ public class EmployeeCommandController {
 
         commandGateway.sendAndWait(command);
         return "Employee created successfully";
+    }
+
+    @PutMapping("/{employeeId}")
+    public String updateEmployee(@Valid @RequestBody UpdateEmployeeModel model, @PathVariable String employeeId){
+        UpdateEmployeeCommand command = new UpdateEmployeeCommand(employeeId,model.getFirstName(),model.getLastName(),model.getKin(),model.getIsDisciplined());
+        return commandGateway.sendAndWait(command);
+    }
+
+    @DeleteMapping("/{employeeId}")
+    public String deleteEmployee(@PathVariable String employeeId){
+        DeleteEmployeeCommand command = new DeleteEmployeeCommand(employeeId);
+        return commandGateway.sendAndWait(command);
     }
 }

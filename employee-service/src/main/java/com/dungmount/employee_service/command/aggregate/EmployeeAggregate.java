@@ -10,7 +10,11 @@ import org.axonframework.spring.stereotype.Aggregate;
 import org.springframework.beans.BeanUtils;
 
 import com.dungmount.employee_service.command.command.CreateEmployeeCommand;
+import com.dungmount.employee_service.command.command.DeleteEmployeeCommand;
+import com.dungmount.employee_service.command.command.UpdateEmployeeCommand;
 import com.dungmount.employee_service.command.event.EmployeeCreatedEvent;
+import com.dungmount.employee_service.command.event.EmployeeDeletedEvent;
+import com.dungmount.employee_service.command.event.EmployeeUpdatedEvent;
 
 @NoArgsConstructor
 @Aggregate
@@ -36,5 +40,33 @@ public class EmployeeAggregate {
         this.LastName = event.getLastName();
         this.Kin = event.getKin();
         this.isDisciplined = event.getIsDisciplined();
+    }
+
+     @CommandHandler
+    public void handle(UpdateEmployeeCommand command){
+        EmployeeUpdatedEvent event = new EmployeeUpdatedEvent();
+        BeanUtils.copyProperties(command,event);
+        AggregateLifecycle.apply(event);
+    }
+
+    @EventSourcingHandler
+    public void on(EmployeeUpdatedEvent event){
+        this.id = event.getId();
+        this.firstName = event.getFirstName();
+        this.LastName = event.getLastName();
+        this.Kin = event.getKin();
+        this.isDisciplined = event.getIsDisciplined();
+    }
+
+    @CommandHandler
+    public void handle(DeleteEmployeeCommand command){
+        EmployeeDeletedEvent event = new EmployeeDeletedEvent();
+        BeanUtils.copyProperties(command,event);
+        AggregateLifecycle.apply(event);
+    }
+
+    @EventSourcingHandler
+    public void on(EmployeeDeletedEvent event){
+        this.id = event.getId();
     }
 }
